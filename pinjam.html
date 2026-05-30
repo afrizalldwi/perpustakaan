@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peminjaman — Perpustakaan</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">Perpustakaan</a>
+            <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('show')">☰</button>
+            <nav>
+                <a href="index.html">Beranda</a>
+                <a href="buku.html">Buku</a>
+                <a href="anggota.html">Anggota</a>
+                <a href="pinjam.html" class="active">Peminjaman</a>
+                <a href="riwayat.html">Riwayat</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 class="page-title">📋 Peminjaman & Pengembalian</h2>
+        <p class="page-subtitle">Kelola peminjaman dan pengembalian buku perpustakaan</p>
+
+        <div class="form-section">
+            <h3>Form Peminjaman Buku</h3>
+            <form id="formPinjam">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Pilih Buku</label>
+                        <select id="idBuku">
+                            <option value="">-- Pilih Buku --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Pilih Anggota</label>
+                        <select id="idAnggota">
+                            <option value="">-- Pilih Anggota --</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tanggal Pinjam</label>
+                        <input type="date" id="tglPinjam">
+                    </div>
+                    <div class="form-group">
+                        <label>Tanggal Jatuh Tempo</label>
+                        <input type="date" id="tglJatuhTempo">
+                    </div>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="simpanPeminjaman()">Simpan Peminjaman</button>
+            </form>
+        </div>
+
+        <div class="form-section">
+            <h3>Form Pengembalian Buku</h3>
+            <form id="formKembali">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>ID Peminjaman</label>
+                        <input type="number" id="idPinjamKembali" placeholder="Masukkan ID peminjaman">
+                    </div>
+                    <div class="form-group">
+                        <label>Tanggal Kembali</label>
+                        <input type="date" id="tglKembali">
+                    </div>
+                </div>
+                <button type="button" class="btn btn-warning" onclick="kembalikanBuku()">Kembalikan Buku</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Sistem Informasi Perpustakaan
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

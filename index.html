@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda — Perpustakaan</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">Perpustakaan</a>
+            <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('show')">☰</button>
+            <nav>
+                <a href="index.html" class="active">Beranda</a>
+                <a href="buku.html">Buku</a>
+                <a href="anggota.html">Anggota</a>
+                <a href="pinjam.html">Peminjaman</a>
+                <a href="riwayat.html">Riwayat</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="welcome">
+            <h1>Selamat Datang di Perpustakaan</h1>
+            <p>Sistem Informasi Manajemen Perpustakaan</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div class="stat-number" id="totalBuku">-</div>
+                <div class="stat-label">Total Buku</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-number" id="totalAnggota">-</div>
+                <div class="stat-label">Total Anggota</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📌</div>
+                <div class="stat-number" id="totalDipinjam">-</div>
+                <div class="stat-label">Buku Dipinjam</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔄</div>
+                <div class="stat-number" id="totalTransaksi">-</div>
+                <div class="stat-label">Total Transaksi</div>
+            </div>
+        </div>
+
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-header">Menu Cepat</div>
+                <div class="card-body">
+                    <div class="quick-menu">
+                        <a href="buku.html">📖 Kelola Buku</a>
+                        <a href="anggota.html">👥 Kelola Anggota</a>
+                        <a href="pinjam.html">📋 Peminjaman Buku</a>
+                        <a href="riwayat.html">📜 Riwayat Peminjaman</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">Panduan</div>
+                <div class="card-body">
+                    <ol class="guide-list">
+                        <li>Daftarkan anggota baru di menu <strong>Anggota</strong></li>
+                        <li>Tambahkan koleksi buku di menu <strong>Buku</strong></li>
+                        <li>Lakukan peminjaman di menu <strong>Peminjaman</strong></li>
+                        <li>Pantau status pengembalian di menu <strong>Riwayat</strong></li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Sistem Informasi Perpustakaan
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

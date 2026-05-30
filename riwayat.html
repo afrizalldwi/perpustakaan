@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat — Perpustakaan</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">Perpustakaan</a>
+            <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('show')">☰</button>
+            <nav>
+                <a href="index.html">Beranda</a>
+                <a href="buku.html">Buku</a>
+                <a href="anggota.html">Anggota</a>
+                <a href="pinjam.html">Peminjaman</a>
+                <a href="riwayat.html" class="active">Riwayat</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 class="page-title">📜 Riwayat Peminjaman</h2>
+        <p class="page-subtitle">Lihat histori peminjaman dan pengembalian buku</p>
+
+        <div class="form-section">
+            <div class="filter-row">
+                <div class="form-group">
+                    <label>Filter Anggota</label>
+                    <select id="filterAnggota" onchange="filterRiwayat()">
+                        <option value="">Semua Anggota</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="filterStatus" onchange="filterRiwayat()">
+                        <option value="">Semua</option>
+                        <option value="dipinjam">Dipinjam</option>
+                        <option value="dikembalikan">Dikembalikan</option>
+                    </select>
+                </div>
+                <button class="btn btn-outline" onclick="resetFilter()" style="height:fit-content;align-self:flex-end;">Reset Filter</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Buku</th>
+                        <th>Anggota</th>
+                        <th>Tgl Pinjam</th>
+                        <th>Jatuh Tempo</th>
+                        <th>Tgl Kembali</th>
+                        <th>Denda</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="tableRiwayat"></tbody>
+            </table>
+            <div class="empty-state" id="emptyRiwayat" style="display:none;">
+                <div class="empty-icon">📭</div>
+                <p>Belum ada riwayat peminjaman.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Sistem Informasi Perpustakaan
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

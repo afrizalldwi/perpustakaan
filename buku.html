@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Buku — Perpustakaan</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">Perpustakaan</a>
+            <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('show')">☰</button>
+            <nav>
+                <a href="index.html">Beranda</a>
+                <a href="buku.html" class="active">Buku</a>
+                <a href="anggota.html">Anggota</a>
+                <a href="pinjam.html">Peminjaman</a>
+                <a href="riwayat.html">Riwayat</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="header-action">
+            <h2>📖 Daftar Buku</h2>
+            <button class="btn btn-primary" onclick="bukaModalBuku()">+ Tambah Buku</button>
+        </div>
+
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchBuku" placeholder="Cari judul atau penulis..." onkeyup="cariBuku()">
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Judul</th>
+                        <th>Penulis</th>
+                        <th>Penerbit</th>
+                        <th>Tahun</th>
+                        <th>Stok</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBuku"></tbody>
+            </table>
+            <div class="empty-state" id="emptyBuku" style="display:none;">
+                <div class="empty-icon">📭</div>
+                <p>Belum ada data buku. Silakan tambah buku baru.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalBuku">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3 id="judulModalBuku">Tambah Buku</h3>
+                <button class="modal-close" onclick="tutupModal('modalBuku')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editIdBuku">
+                <div class="form-group">
+                    <label>Judul</label>
+                    <input type="text" id="judul" placeholder="Masukkan judul buku">
+                </div>
+                <div class="form-group">
+                    <label>Penulis</label>
+                    <input type="text" id="penulis" placeholder="Masukkan nama penulis">
+                </div>
+                <div class="form-group">
+                    <label>Penerbit</label>
+                    <input type="text" id="penerbit" placeholder="Masukkan nama penerbit">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tahun</label>
+                        <input type="number" id="tahun" min="1900" max="2099" placeholder="2024">
+                    </div>
+                    <div class="form-group">
+                        <label>Stok</label>
+                        <input type="number" id="stok" min="0" placeholder="1">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn btn-outline" onclick="tutupModal('modalBuku')">Batal</button>
+                <button class="btn btn-primary" onclick="simpanBuku()">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Sistem Informasi Perpustakaan
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

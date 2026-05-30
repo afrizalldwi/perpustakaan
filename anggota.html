@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Anggota — Perpustakaan</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">Perpustakaan</a>
+            <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('show')">☰</button>
+            <nav>
+                <a href="index.html">Beranda</a>
+                <a href="buku.html">Buku</a>
+                <a href="anggota.html" class="active">Anggota</a>
+                <a href="pinjam.html">Peminjaman</a>
+                <a href="riwayat.html">Riwayat</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="header-action">
+            <h2>👥 Daftar Anggota</h2>
+            <button class="btn btn-success" onclick="bukaModalAnggota()">+ Tambah Anggota</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama</th>
+                        <th>No. Telepon</th>
+                        <th>Email</th>
+                        <th>Alamat</th>
+                        <th>Tgl Daftar</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tableAnggota"></tbody>
+            </table>
+            <div class="empty-state" id="emptyAnggota" style="display:none;">
+                <div class="empty-icon">📭</div>
+                <p>Belum ada data anggota. Silakan tambah anggota baru.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalAnggota">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3 id="judulModalAnggota">Tambah Anggota</h3>
+                <button class="modal-close" onclick="tutupModal('modalAnggota')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editIdAnggota">
+                <div class="form-group">
+                    <label>Nama</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>No. Telepon</label>
+                        <input type="text" id="noTelepon" placeholder="08xxxxxxxxxx">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" placeholder="contoh@email.com">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Alamat</label>
+                    <textarea id="alamat" rows="3" placeholder="Masukkan alamat lengkap"></textarea>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn btn-outline" onclick="tutupModal('modalAnggota')">Batal</button>
+                <button class="btn btn-success" onclick="simpanAnggota()">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Sistem Informasi Perpustakaan
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
